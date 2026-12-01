@@ -11,3 +11,8 @@ def read_user(user_id: int):
     if user is None:
         abort(404)
     return jsonify(dict(user))
+
+@app.get("/users/search")
+def search():
+    name = request.args.get("name", "")
+    return jsonify([dict(u) for u in search_users(name)])
